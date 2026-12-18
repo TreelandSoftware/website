@@ -12,7 +12,7 @@
 	<footer>
 		<p>
 			Marcus Sand &copy; {new Date().getFullYear()} · Treeland · CVR 43411764 · Stilledal 42, St. Th.,
-			2720 Vanløse, Denmark
+			2720 Vanløse, Denmark · <span class="email" aria-label="Email address"></span>
 		</p>
 	</footer>
 </main>
@@ -61,5 +61,25 @@
 		font-size: 0.7rem;
 		letter-spacing: 0.04em;
 		line-height: 1.6;
+	}
+
+	.email::before,
+	.email::after {
+		opacity: 0;
+		animation: show-email 1ms linear 350ms forwards;
+	}
+
+	.email::before {
+		content: 'contact';
+	}
+
+	.email::after {
+		content: '@treeland.io';
+	}
+
+	@keyframes show-email {
+		to {
+			opacity: 1;
+		}
 	}
 </style>
